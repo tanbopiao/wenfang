@@ -1,89 +1,51 @@
-# StackEdit
+<h2 align="center">
+    <br>
+    文房 Wenfang — StackEdit (community revival)
+    <br>
+    In-browser Markdown editor with cloud sync
+</h2>
 
-[![Build Status](https://img.shields.io/travis/benweet/stackedit.svg?style=flat)](https://travis-ci.org/benweet/stackedit) [![NPM version](https://img.shields.io/npm/v/stackedit.svg?style=flat)](https://www.npmjs.org/package/stackedit)
+<p align="center">
+  <a href="#why-wenfang">Why Wenfang</a> •
+  <a href="#revival-status">Revival status</a> •
+  <a href="#usage">Usage</a> •
+  <a href="#contributing">Contributing</a> •
+  <a href="#acknowledgments">Acknowledgments</a>
+</p>
 
-> Full-featured, open-source Markdown editor based on PageDown, the Markdown library used by Stack Overflow and the other Stack Exchange sites.
+---
 
-https://stackedit.io/
+**Why Wenfang (文房)?** The wenfang — the scholar's studio with its four treasures (brush, ink, paper, inkstone) — is where writing happens. An in-browser Markdown editor is exactly that: a writing room that lives wherever your browser is. The name honors the tool's essence.
 
-### Ecosystem
+This is a **community revival** of [StackEdit](https://github.com/benweet/stackedit) — the full-featured in-browser Markdown editor with live preview, cloud sync (Google Drive, Dropbox, GitHub, GitLab, CouchDB), and offline support as a PWA.
 
-- [Chrome app](https://chrome.google.com/webstore/detail/iiooodelglhkcpgbajoejffhijaclcdg)
-- NEW! Embed StackEdit in any website with [stackedit.js](https://github.com/benweet/stackedit.js)
-- NEW! [Chrome extension](https://chrome.google.com/webstore/detail/ajehldoplanpchfokmeempkekhnhmoha) that uses stackedit.js
-- [Community](https://community.stackedit.io/)
+The upstream project has been effectively dormant: the last commit to `main` was May 2023, the last release v5.14.0 shipped July 2019, and **19 pull requests** sat unreviewed while 711 open issues accumulated. The community never stopped contributing — the maintainers stopped responding. This repository continues that work.
 
-### Build
+## Revival status
 
-```bash
-# install dependencies
-npm install
+- **Fork basis**: upstream `main` at `6dce2a5e` (2023-05-27), preserving full history and the original Apache-2.0 license.
+- **Triage**: all 19 open pull requests were reviewed and triaged; security fixes land first (the SSRF findings in the bundled pdf.js, the CouchDB credential fix), then editor-experience improvements (IME input support is critical for CJK users).
+- **Upstream invitation**: every PR and issue author is invited to bring their original PR/issue number here — see [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) for the full honor roll.
+- The original README is preserved at [docs/README-upstream.md](docs/README-upstream.md).
 
-# serve with hot reload at localhost:8080
-npm start
+## Usage
 
-# build for production with minification
-npm run build
-
-# build for production and view the bundle analyzer report
-npm run build --report
-```
-
-### Deploy with Helm
-
-StackEdit Helm chart allows easy StackEdit deployment to any Kubernetes cluster.
-You can use it to configure deployment with your existing ingress controller and cert-manager.
+StackEdit runs as a web app — deploy it yourself:
 
 ```bash
-# Add the StackEdit Helm repository
-helm repo add stackedit https://benweet.github.io/stackedit-charts/
-
-# Update your local Helm chart repository cache
-helm repo update
-
-# Deploy StackEdit chart to your cluster
-helm install --name stackedit stackedit/stackedit \
-  --set dropboxAppKey=$DROPBOX_API_KEY \
-  --set dropboxAppKeyFull=$DROPBOX_FULL_ACCESS_API_KEY \
-  --set googleClientId=$GOOGLE_CLIENT_ID \
-  --set googleApiKey=$GOOGLE_API_KEY \
-  --set githubClientId=$GITHUB_CLIENT_ID \
-  --set githubClientSecret=$GITHUB_CLIENT_SECRET \
-  --set wordpressClientId=\"$WORDPRESS_CLIENT_ID\" \
-  --set wordpressSecret=$WORDPRESS_CLIENT_SECRET
+docker run -d -p 8080:8080 wenfang/stackedit
 ```
 
-Later, to upgrade StackEdit to the latest version:
+Then open `http://localhost:8080` and start writing.
 
-```bash
-helm repo update
-helm upgrade stackedit stackedit/stackedit
-```
+## Contributing
 
-If you want to uninstall StackEdit:
+Pull requests welcome — bring your original upstream PR number if you had one, and it will be honored in review order.
 
-```bash
-helm delete --purge stackedit
-```
+## Acknowledgments
 
-If you want to use your existing ingress controller and cert-manager issuer:
+StackEdit was created by [Benoit Schweblin (benweet)](https://github.com/benweet) and shaped by hundreds of contributors. Every open PR and issue author at fork time is listed in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
 
-```bash
-# See https://docs.cert-manager.io/en/latest/tutorials/acme/quick-start/index.html
-helm install --name stackedit stackedit/stackedit \
-  --set dropboxAppKey=$DROPBOX_API_KEY \
-  --set dropboxAppKeyFull=$DROPBOX_FULL_ACCESS_API_KEY \
-  --set googleClientId=$GOOGLE_CLIENT_ID \
-  --set googleApiKey=$GOOGLE_API_KEY \
-  --set githubClientId=$GITHUB_CLIENT_ID \
-  --set githubClientSecret=$GITHUB_CLIENT_SECRET \
-  --set wordpressClientId=\"$WORDPRESS_CLIENT_ID\" \
-  --set wordpressSecret=$WORDPRESS_CLIENT_SECRET \
-  --set ingress.enabled=true \
-  --set ingress.annotations."kubernetes\.io/ingress\.class"=nginx \
-  --set ingress.annotations."cert-manager\.io/cluster-issuer"=letsencrypt-prod \
-  --set ingress.hosts[0].host=stackedit.example.com \
-  --set ingress.hosts[0].paths[0]=/ \
-  --set ingress.tls[0].secretName=stackedit-tls \
-  --set ingress.tls[0].hosts[0]=stackedit.example.com
-```
+## License
+
+This project is released under the [Apache License 2.0](LICENSE). Upstream copyright and license are preserved in full.

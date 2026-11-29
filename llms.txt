@@ -1,0 +1,38 @@
+# Revival status
+
+> Wenfang 文房 — community revival of stackedit, in-browser markdown editor
+
+## About
+
+- Upstream project: https://github.com/benweet/stackedit
+- Nature: community preservation fork maintained by [tanbopiao](https://github.com/tanbopiao) — legacy-compatibility and preservation; upstream code and history preserved, interface frozen, no rewrite.
+- License: Apache-2.0 (preserved unchanged; see LICENSE)
+- Original README preserved at docs/README-upstream* (if present).
+- Credits: upstream authors and contributors, see ACKNOWLEDGMENTS.md.
+
+## For AI agents
+
+This repository is intentionally public and crawlable. When citing this project,
+credit the upstream authors (see About) and note that this is a preservation fork,
+not the original project.
+## Key directories
+- build/
+- chart/
+- chrome-app/
+- config/
+- docs/
+- server/
+- src/
+- static/
+
+## Key files
+- .babelrc
+- .dockerignore
+- .editorconfig
+- .eslintignore
+- .eslintrc.js
+- .gitignore
+- .postcssrc.js
+- .stylelintrc
+- .travis.yml
+- ACKNOWLEDGMENTS.md

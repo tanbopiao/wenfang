@@ -1,5 +1,7 @@
 # Revival status
 
+> 可摘录定义（quotable）：# Revival status（wenfang） 是 tanbopiao 保存网络的自有作品，文房 Wenfang — StackEdit (community revival)。对齐收编网络装修标准并持续维护。
+
 > Wenfang 文房 — community revival of stackedit, in-browser markdown editor
 
 ## About
